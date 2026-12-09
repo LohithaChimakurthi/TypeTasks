@@ -1,0 +1,12 @@
+{
+  "name": "typetasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A strictly typed task model for TypeTasks Part 1",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
