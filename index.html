@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="A simple, colourful task board to keep your day moving.">
+  <title>Daymark — a little progress every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Daymark home"><span class="brand-mark">D</span> daymark</a>
+      <span class="top-note">YOUR SPACE TO MAKE PROGRESS</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A CLEARER KIND OF TO-DO LIST</p>
+      <h1 id="page-title">Small steps.<br><span>Good momentum.</span></h1>
+      <p class="intro-copy">Put the next thing on your mind here. One task at a time is more than enough.</p>
+    </section>
+
+    <section class="board" aria-label="Task board">
+      <form id="add-form" class="add-form">
+        <label class="sr-only" for="task-title">What needs doing?</label>
+        <input id="task-title" name="title" type="text" maxlength="90" placeholder="What needs doing?" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+
+      <div class="list-heading">
+        <div>
+          <p class="eyebrow">YOUR TASKS</p>
+          <h2>Today's focus</h2>
+        </div>
+        <span class="list-hint">Tap advance as you make progress</span>
+      </div>
+
+      <nav class="filters" aria-label="Filter tasks">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-chip" type="button" data-filter="todo" aria-pressed="false">To do</button>
+        <button class="filter-chip" type="button" data-filter="in-progress" aria-pressed="false">In progress</button>
+        <button class="filter-chip" type="button" data-filter="done" aria-pressed="false">Done</button>
+      </nav>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>Made for progress, not perfection.</span>
+      <span>DAYMARK <span aria-hidden="true">✳</span></span>
+    </footer>
+  </main>
+</body>
+</html>
