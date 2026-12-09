@@ -6,29 +6,26 @@ export interface Task {
   status: TaskStatus;
 }
 
-/**
- * Adds a task without mutating the original array.
- * The new ID is one greater than the largest existing ID (or 1 for an empty list).
- */
+/** Adds a task immutably, using the next available numeric ID. */
 export function addTask(tasks: Task[], title: string): Task[] {
   const nextId = tasks.reduce((largestId, task) => Math.max(largestId, task.id), 0) + 1;
-  const newTask: Task = {
-    id: nextId,
-    title,
-    status: "todo",
-  };
-
-  return [...tasks, newTask];
+  return [...tasks, { id: nextId, title, status: "todo" }];
 }
 
-/**
- * Returns a new array with the matching task marked as done.
- * If the ID is not found, the returned array contains the original tasks.
- */
+/** Advances todo -> in-progress -> done without mutating the input. */
+export function advanceTask(tasks: Task[], id: number): Task[] {
+  return tasks.map((task) => {
+    if (task.id !== id) return task;
+    const nextStatus: TaskStatus =
+      task.status === "todo" ? "in-progress" :
+      task.status === "in-progress" ? "done" : "done";
+    return { ...task, status: nextStatus };
+  });
+}
+
+/** Marks the matching task done immediately without mutating the input. */
 export function completeTask(tasks: Task[], id: number): Task[] {
-  return tasks.map((task) =>
-    task.id === id ? { ...task, status: "done" } : task
-  );
+  return tasks.map((task) => task.id === id ? { ...task, status: "done" } : task);
 }
 
 /** Returns a new array containing only tasks with the requested status. */
@@ -36,7 +33,7 @@ export function filterByStatus(tasks: Task[], status: TaskStatus): Task[] {
   return tasks.filter((task) => task.status === status);
 }
 
-/** Extra operation: removes the task with the given ID without mutating the input. */
+/** Removes a task by ID without mutating the input. */
 export function deleteTask(tasks: Task[], id: number): Task[] {
   return tasks.filter((task) => task.id !== id);
 }
